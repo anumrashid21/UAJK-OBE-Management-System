@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Super Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="superadmin.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+
+<div class="brand">
+<img src="images/uni-logo.png">
+<h1>The University of Azad Jammu & Kashmir</h1>
+</div>
+
+<div class="right">
+
+    <button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+</header>
+
+<!-- MAIN -->
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<ul>
+
+<li class="active"><i class="fa fa-dashboard"></i> Dashboard</li>
+
+<li onclick="openUserModal()">
+<i class="fa fa-users"></i> User Management
+</li>
+
+<li onclick="showSection('superAdminSection'); loadSuperAdmins()">
+    <i class="fa fa-user-shield"></i> Super Admin
+</li>
+
+<li onclick="showSection('adminSection')">
+<i class="fa fa-user-shield"></i> Admins
+</li>
+<li onclick="showSection('teacherSection'); loadTeachers()">
+<i class="fa fa-chalkboard-user"></i> Teachers
+</li>
+<li onclick="showSection('studentSection')">
+<i class="fa fa-user-graduate"></i> Students
+</li>
+
+<li onclick="showSection('departmentSection'); loadDepartments();">
+    <i class="fa fa-building"></i> Departments
+</li>
+<li onclick="showSection('programSection')">
+<i class="fa fa-book"></i> Programs
+</li>
+
+</ul>
+
+</div>
+
+<!-- CONTENT -->
+<div class="main">
+
+<!-- CARDS -->
+<div class="cards">
+
+<div class="card">
+<i class="fa fa-user-shield"></i>
+<h3>Admins</h3>
+<h1 id="adminCount">0</h1>
+</div>
+
+<div class="card">
+<i class="fa fa-user-graduate"></i>
+<h3>Students</h3>
+<h1 id="studentCount">0</h1>
+</div>
+
+<div class="card">
+<i class="fa fa-chalkboard-user"></i>
+<h3>Teachers</h3>
+<h1 id="teacherCount">0</h1>
+</div>
+
+<div class="card">
+<i class="fa fa-building"></i>
+<h3>Departments</h3>
+<h1 id="deptCount">0</h1>
+</div>
+
+</div>
+
+<!-- CALENDAR + CHART -->
+<div class="extra">
+
+<div class="box calendar">
+
+<h3>Academic Calendar</h3>
+
+<div class="cal-header" id="monthName"></div>
+
+<div class="weekdays">
+<span>Sun</span><span>Mon</span><span>Tue</span>
+<span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+</div>
+
+<div class="days" id="days"></div>
+
+</div>
+
+<div class="box">
+<img src="images/uni-logo.png" alt="University Logo" width="90">
+
+<h2 style="margin:15px 0 10px;">
+    The University of Azad Jammu & Kashmir
+</h2>
+
+<p style="color:#2563eb;font-style:italic;font-weight:bold;">
+    "Knowledge • Innovation • Excellence"
+</p>
+<p style="text-align:justify;line-height:1.8;">
+    Our mission is to provide quality education,
+    promote research and innovation, and prepare
+    future leaders who contribute positively to
+    society.
+</p>
+
+<div>
+    ✔ Academic Excellence <br>
+    ✔ Research & Innovation <br>
+    ✔ Ethical Leadership <br>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= USER MODAL ================= -->
+<div id="userModal" class="modal hidden">
+
+<div class="modal-box">
+
+<span class="close" onclick="closeUserModal()">&times;</span>
+
+<h2>Add User</h2>
+
+<input type="text" id="userName" placeholder="Name">
+<input type="email" id="userEmail" placeholder="Email">
+<input type="password" id="userPassword" placeholder="Password">
+
+<select id="userRole">
+<option value="">Select Role</option>
+<option value="super_admin">Super Admin</option>
+<option value="admin">Admin</option>
+
+</select>
+
+<button onclick="saveUser()">Create User</button>
+
+</div>
+
+</div>
+
+<!-- ================= SUPER ADMIN MANAGEMENT ================= -->
+
+<div id="superAdminSection" class="section hidden">
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Super Admin Management</h2>
+
+  <button onclick="closeSuperAdminSection()">
+    ❌ Back
+</button>
+    </div>
+
+    <br>
+    <button onclick="loadSuperAdmins()">
+        🔄 Refresh
+    </button>
+
+    <br><br>
+
+    <table id="superAdminTable" border="1" width="100%">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody></tbody>
+    </table>
+
+</div>
+
+<!-- ================= ADMIN SECTION ================= -->
+<div id="adminSection" class="section hidden">
+
+<div style="display:flex;justify-content:space-between;align-items:center;">
+
+<h2>Admin Management</h2>
+
+<button onclick="closeAdminSection()">
+❌ Back
+</button>
+
+</div>
+
+<br>
+
+<button onclick="openAdminModal()">
+➕ Add Admin
+</button>
+
+<button onclick="loadAdmins()">
+🔄 Refresh
+</button>
+
+<br><br>
+
+<table id="adminTable" border="1" width="100%">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Department</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+</tbody>
+
+</table>
+
+<br>
+
+<div id="singleAdminBox" class="hidden"></div>
+
+</div>
+
+<!-- ================= ADMIN MODAL ================= -->
+
+<div id="adminModal" class="modal hidden">
+
+<div class="modal-box">
+
+<h2>Add Admin</h2>
+
+<input
+type="text"
+id="adminNameInput"
+placeholder="Admin Name">
+
+<br><br>
+
+<input
+type="email"
+id="adminEmailInput"
+placeholder="Admin Email">
+
+<br><br>
+<select id="adminDept">
+    <option value="">Select Department</option>
+    
+</select>
+
+<br><br>
+
+<button onclick="saveAdmin()">
+Save Admin
+</button>
+
+<button onclick="closeAdminModal()">
+Close
+</button>
+
+</div>
+
+</div>
+<!-- ================= TEACHER SECTION ================= -->
+<div id="teacherSection" class="section hidden">
+
+<div style="display:flex;justify-content:space-between;align-items:center;">
+<h2>Teacher Management</h2>
+
+<button onclick="closeTeacherSection()">❌ Back</button>
+</div>
+
+<br>
+
+<button onclick="openTeacherModal()">➕ Add Teacher</button>
+<button onclick="loadTeachers()">🔄 Refresh</button>
+
+<br><br>
+
+<table id="teacherTable" border="1" width="100%">
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Department</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody></tbody>
+</table>
+
+<br>
+
+<div id="singleTeacherBox" class="hidden"></div>
+
+</div>
+
+<!-- ================= TEACHER MODAL ================= -->
+<div id="teacherModal" class="modal hidden">
+
+<div class="modal-box">
+
+<h2>Add Teacher</h2>
+
+<input type="text" id="teacherNameInput" placeholder="Teacher Name">
+<br><br>
+
+<input type="email" id="teacherEmailInput" placeholder="Teacher Email">
+<br><br>
+
+<select id="teacherDept">
+<option value="">Select Department</option>
+</select>
+
+<br><br>
+
+<button onclick="saveTeacher()">Save Teacher</button>
+<button onclick="closeTeacherModal()">Close</button>
+
+</div>
+
+</div>
+
+<!-- ================= STUDENT SECTION ================= -->
+
+<div id="studentSection" class="section hidden">
+
+    <h2>Student Management</h2>
+
+    <button onclick="openStudentModal()">
+        Add Student
+    </button>
+
+    <button onclick="loadStudents()">
+        Refresh Students
+    </button>
+
+    <button onclick="closeStudentSection()">
+        Close
+    </button>
+
+    <div id="singleStudentBox" class="hidden"></div>
+
+    <table id="studentTable">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Roll No</th>
+                <th>Registration No</th>
+                <th>Program</th>
+                <th>Academic Session</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody></tbody>
+    </table>
+
+</div>
+
+<!-- ================= END STUDENT SECTION ================= -->
+
+<div id="departmentSection" class="section hidden">
+
+<div style="display:flex;justify-content:space-between;align-items:center;">
+<h2>Department Management</h2>
+
+<button onclick="closeDepartmentSection()">❌ Back</button>
+</div>
+
+<br>
+
+<button onclick="openDepartmentModal()">➕ Add Department</button>
+
+<button onclick="loadDepartments()">🔄 Refresh</button>
+
+<br><br>
+
+<table id="departmentTable" border="1" width="100%">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Department Name</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+<br>
+
+<div id="singleDepartmentBox" class="hidden"></div>
+
+</div>
+
+<!-- ================= STUDENT MODAL ================= -->
+
+<div id="studentModal" class="modal hidden">
+    <div class="modal-box">
+
+        <h2>Add Student</h2>
+
+        <input
+            type="text"
+            id="studentNameInput"
+            placeholder="Student Name"
+        >
+
+        <br><br>
+
+        <input
+            type="email"
+            id="studentEmailInput"
+            placeholder="Student Email"
+        >
+
+        <br><br>
+
+        <input
+            type="text"
+            id="studentRollInput"
+            placeholder="Roll No"
+        >
+
+        <br><br>
+
+        <input
+            type="text"
+            id="studentRegInput"
+            placeholder="Registration No"
+        >
+
+        <br><br>
+
+        <select id="studentProgram">
+            <option value="">Select Program</option>
+        </select>
+
+        <br><br>
+
+        <select id="studentSession" disabled>
+            <option value="">Select Program First</option>
+        </select>
+
+        <br><br>
+
+        <button onclick="saveStudent()">Save Student</button>
+        <button onclick="closeStudentModal()">Close</button>
+
+    </div>
+</div>
+<!-- ================= DEPARTMENT MODAL ================= -->
+
+<div id="departmentModal" class="modal hidden">
+
+<div class="modal-box">
+
+<h2>Add Department</h2>
+
+<input
+type="text"
+id="deptNameInput"
+placeholder="Department Name">
+
+<br><br>
+
+<button onclick="saveDepartment()">
+Save Department
+</button>
+
+<button onclick="closeDepartmentModal()">
+Close
+</button>
+
+</div>
+
+</div>
+
+<!-- ================= PROGRAM SECTION ================= -->
+<div id="programSection" class="section hidden">
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Program Management</h2>
+
+        <button onclick="closeProgramSection()">❌ Back</button>
+    </div>
+
+    <br>
+
+    <button onclick="openProgramModal()">➕ Add Program</button>
+    <button onclick="loadProgramsTable()">🔄 Refresh</button>
+
+    <br><br>
+
+    <table border="1" width="100%" id="programTable">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Program Name</th>
+                <th>Department</th>
+                <th>Total Semesters</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody></tbody>
+
+    </table>
+
+    <br>
+
+    <div id="singleProgramBox" class="hidden"></div>
+
+</div>
+
+
+<!-- ================= PROGRAM MODAL ================= -->
+<div id="programModal" class="modal hidden">
+
+    <div class="modal-box">
+
+        <h2>Add Program</h2>
+
+        <!-- Program Name -->
+        <input
+            type="text"
+            id="programNameInput"
+            placeholder="Program Name"
+        >
+
+        <br><br>
+
+        <!-- Department -->
+        <select id="programDept">
+            <option value="">Select Department</option>
+        </select>
+
+        <br><br>
+
+        <!-- Total Semesters: Manual Input -->
+        <label for="programTotalSemesters">
+            Total Regular Semesters:
+        </label>
+
+        <br><br>
+
+        <input
+            type="number"
+            id="programTotalSemesters"
+            placeholder="Enter total semesters (e.g. 8 or 4)"
+            min="1"
+            step="1"
+        >
+
+        <br><br>
+
+        <button onclick="saveProgram()">Save Program</button>
+
+        <button onclick="closeProgramModal()">Close</button>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="superadmin.js"></script>
+
+</body>
+</html>

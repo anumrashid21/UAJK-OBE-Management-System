@@ -1,0 +1,3179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="top-header">
+
+<div class="university">
+
+<h1>The University of Azad Jammu and Kashmir</h1>
+
+</div>
+
+<button onclick="logout()">
+<i class="fa fa-sign-out"></i>
+Logout
+</button>
+
+
+</div>
+
+</div>
+
+
+</header>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+
+<h2>
+<i class="fa fa-building"></i>
+Department
+</h2>
+<a>
+<i class="fa fa-home"></i>
+Dashboard
+</a>
+<a onclick="showSection('teacherSection'); loadTeachers()">
+<i class="fa fa-book"></i>
+Manage Teachers
+</a>
+<a onclick="showSection('studentSection'); loadStudents()">
+    <i class="fa fa-user-graduate"></i>
+    Manage Students
+</a>
+
+<a onclick="showSection('courseSection'); loadCourses()">
+    <i class="fa fa-book"></i>
+    Manage Courses
+</a>
+<a href="#" onclick="showSection('academicSessionSection'); return false;">
+    <i class="fas fa-calendar-alt"></i>
+    <span>Session Management</span>
+</a>
+<a href="javascript:void(0);" onclick="openSemesterSection()">
+    <i class="fa fa-calendar"></i>
+    Semester Management
+</a>
+
+<a onclick="showSection('programCourseSection'); loadProgramCourses()">
+    <i class="fa fa-layer-group"></i>
+    Program Courses
+</a>
+<a href="javascript:void(0);" onclick="openCourseOfferingSection()">
+    <i class="fa fa-layer-group"></i>
+    Course Offering
+</a>
+<a href="javascript:void(0);" onclick="openEnrollmentSection()">
+<i class="fa fa-users"></i>
+Enrollment
+</a>
+<a href="javascript:void(0);" onclick="openPLOSection()">
+    <i class="fa fa-graduation-cap"></i>
+    PLO Management
+</a>
+<a
+    href="javascript:void(0);"
+    onclick="openCLOPLOMappingSection()"
+>
+    <i class="fa fa-link"></i>
+    CLO-PLO Mapping
+</a>
+
+</div>
+<!-- ================= MAIN ================= -->
+<div class="main">
+<!-- CARDS -->
+
+<div class="cards">
+
+
+<div class="card">
+
+<i class="fa fa-user-tie"></i>
+
+<h3>
+Teachers
+</h3>
+
+<h1 id="teacherCount">
+0
+</h1>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<i class="fa fa-user-graduate"></i>
+
+<h3>
+Students
+</h3>
+
+<h1 id="studentCount">
+0
+</h1>
+
+</div>
+<div class="card">
+
+<i class="fa fa-book"></i>
+
+<h3>
+Courses
+</h3>
+
+<h1 id="courseCount">
+0
+</h1>
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+<i class="fa fa-users"></i>
+
+<h3>
+Enrollment
+</h3>
+
+<h1 id="enrollmentCount">
+0
+</h1>
+
+</div>
+
+
+</div>
+
+<!-- PROGRAM AND ACADEMIC SESSION SELECTION -->
+<div id="dashboardProgramSessionSection" class="course-form">
+
+    <div class="section-header">
+        <h2>
+            <i class="fa fa-graduation-cap"></i>
+            Select Program & Academic Session
+        </h2>
+    </div>
+
+    <div class="form-row">
+
+        <div class="form-group">
+            <label for="dashboardProgramSelect">
+                Academic Program
+            </label>
+
+            <select
+                id="dashboardProgramSelect"
+                onchange="loadDashboardSessions()">
+                <option value="">Select Program</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="dashboardSessionSelect">
+                Academic Session
+            </label>
+
+            <select id="dashboardSessionSelect" disabled>
+                <option value="">Select Academic Session</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="form-buttons">
+        <button
+            type="button"
+            id="openProgramDashboardBtn"
+            onclick="openSelectedProgramDashboard()">
+            Continue
+        </button>
+    </div>
+
+</div>
+
+<!-- ================= REPORT SECTION ================= -->
+
+<section class="reports">
+
+
+<h2>
+<i class="fa fa-chart-simple"></i>
+View Reports
+</h2>
+
+
+
+<div class="report-box">
+
+
+
+<div class="report">
+
+    <h3>
+        CLO Attainment
+    </h3>
+
+    <p>
+        View CLO performance report
+    </p>
+
+    <button type="button" onclick="openCLOReportSection()">
+        View Report
+    </button>
+
+</div>
+<div class="report">
+
+    <h3>
+        Course Attainment
+    </h3>
+
+    <p>
+        Course performance analysis
+    </p>
+
+    <button type="button" onclick="openCourseAttainmentSection()">
+        View Report
+    </button>
+
+</div>
+<div class="report">
+
+    <h3>
+        PLO Final Report
+    </h3>
+
+    <p>
+        View program learning outcome report
+    </p>
+
+    <button type="button" onclick="openPLOFinalReportSection()">
+        View Report
+    </button>
+
+</div>
+<div class="report">
+
+    <h3>
+        Student DMC
+    </h3>
+
+    <p>
+        Generate student marks sheet
+    </p>
+
+    <button onclick="showDMCOptions()">
+        View Report
+    </button>
+
+</div>
+</div>
+
+
+</section>
+<!-- ================= TEACHER SECTION ================= -->
+
+<div id="teacherSection" class="section hidden">
+
+
+<div class="section-header">
+<h2>
+<i class="fa fa-chalkboard-user"></i>
+Department Teachers
+</h2>
+
+<button onclick="closeTeacherSection()">
+Back
+</button>
+
+</div>
+
+
+<table class="data-table" id="teacherTable">
+
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Teacher Name</th>
+<th>Email</th>
+<th>Department</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+<!-- ================= DEPARTMENT STUDENTS SECTION ================= -->
+
+<div id="studentSection" class="section hidden">
+
+    <div class="section-header">
+
+        <h2>
+            <i class="fa fa-user-graduate"></i>
+            Department Students
+        </h2>
+
+        <button type="button" onclick="closeStudentSection()">
+            Back
+        </button>
+
+    </div>
+
+    <table class="data-table" id="studentTable">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Roll No</th>
+                <th>Registration No</th>
+                <th>Program</th>
+                <th>Academic Session</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <!-- Student records will load here from the API -->
+        </tbody>
+
+    </table>
+
+</div>
+<!-- ================= COURSE SECTION ================= -->
+
+<div id="courseSection" class="section hidden">
+
+    <div class="section-header">
+
+        <h2>
+            <i class="fa fa-book"></i>
+            Department Courses
+        </h2>
+
+        <button onclick="closeCourseSection()">
+            Back
+        </button>
+
+    </div>
+
+
+    <!-- ================= ADD COURSE BUTTON ================= -->
+
+    <div class="course-actions">
+
+        <button
+            class="add-course-btn"
+            onclick="showAddCourseForm()"
+        >
+            <i class="fa fa-plus"></i>
+            Add Course
+        </button>
+
+    </div>
+
+
+    <!-- ================= ADD COURSE FORM ================= -->
+
+    <div id="courseForm" class="course-form hidden">
+
+        <h3>
+            <i class="fa fa-plus-circle"></i>
+            Add New Course
+        </h3>
+
+
+        <div class="form-row">
+
+
+            <!-- COURSE CODE -->
+
+            <div class="form-group">
+
+                <label for="courseCode">
+                    Course Code
+                </label>
+
+                <input
+                    type="text"
+                    id="courseCode"
+                    placeholder="e.g. CS-301"
+                >
+
+            </div>
+
+
+            <!-- COURSE TITLE -->
+
+            <div class="form-group">
+
+                <label for="courseName">
+                    Course Title
+                </label>
+
+                <input
+                    type="text"
+                    id="courseName"
+                    placeholder="e.g. Database Systems"
+                >
+
+            </div>
+
+
+            <!-- CREDIT HOURS -->
+
+            <div class="form-group">
+
+                <label for="creditHours">
+                    Credit Hours
+                </label>
+
+                <input
+                    type="number"
+                    id="creditHours"
+                    placeholder="e.g. 3"
+                    min="1"
+                    max="6"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM BUTTONS -->
+
+        <div class="form-buttons">
+
+            <button
+                type="button"
+                onclick="addCourse()"
+            >
+                <i class="fa fa-save"></i>
+                Save Course
+            </button>
+
+
+            <button
+                type="button"
+                onclick="hideCourseForm()"
+                class="cancel-btn"
+            >
+                <i class="fa fa-times"></i>
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+<!-- ================= EDIT COURSE FORM ================= -->
+
+<div id="editCourseForm" class="course-form hidden">
+
+    <h3>
+        <i class="fa fa-edit"></i>
+        Update Course
+    </h3>
+
+    <input type="hidden" id="editCourseId">
+
+    <div class="form-row">
+
+        <div class="form-group">
+            <label for="editCourseCode">Course Code</label>
+            <input
+                type="text"
+                id="editCourseCode"
+                placeholder="e.g. CS-301"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="editCourseName">Course Title</label>
+            <input
+                type="text"
+                id="editCourseName"
+                placeholder="e.g. Database Systems"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="editCreditHours">Credit Hours</label>
+            <input
+                type="number"
+                id="editCreditHours"
+                min="1"
+                max="6"
+                placeholder="e.g. 3"
+            >
+        </div>
+
+    </div>
+
+    <div class="form-buttons">
+
+        <button type="button" onclick="updateCourse()">
+            <i class="fa fa-save"></i>
+            Update Course
+        </button>
+
+        <button
+            type="button"
+            onclick="hideEditCourseForm()"
+            class="cancel-btn"
+        >
+            <i class="fa fa-times"></i>
+            Cancel
+        </button>
+
+    </div>
+</div>
+
+    <!-- ================= COURSE TABLE ================= -->
+
+    <table class="data-table" id="courseTable">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Course Code</th>
+
+                <th>Course Title</th>
+
+                <th>Credit Hours</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+
+</div>
+<!-- ================= PROGRAM COURSE SECTION ================= -->
+
+<div id="programCourseSection" class="section hidden">
+
+    <div class="section-header">
+
+        <h2>
+            <i class="fa fa-layer-group"></i>
+            Program Courses
+        </h2>
+
+        <button onclick="closeProgramCourseSection()">
+            Back
+        </button>
+
+    </div>
+
+
+    <!-- ================= ASSIGN COURSE ================= -->
+
+    <div class="course-form">
+
+        <h3>
+            <i class="fa fa-link"></i>
+            Assign Course to Program
+        </h3>
+
+
+        <div class="form-row">
+
+
+            <!-- ================= PROGRAM ================= -->
+
+            <div class="form-group">
+
+                <label for="programSelect">
+                    Select Program
+                </label>
+
+                <select id="programSelect">
+
+                    <option value="">
+                        Select Program
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ================= COURSE ================= -->
+
+            <div class="form-group">
+
+                <label for="programCourseSelect">
+                    Select Course
+                </label>
+
+                <select id="programCourseSelect">
+
+                    <option value="">
+                        Select Course
+                    </option>
+
+                </select>
+
+            </div>
+<!-- SEMESTER -->
+<div class="form-group">
+    <label for="programSemesterSelect">Select Semester</label>
+    <select id="programSemesterSelect">
+        <option value="">Select Semester</option>
+    </select>
+</div>
+</div>
+        <!-- ================= ASSIGN BUTTON ================= -->
+
+        <div class="form-buttons">
+
+            <button
+                type="button"
+                onclick="assignCourseToProgram()"
+            >
+
+                <i class="fa fa-plus"></i>
+
+                Assign Course
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= ASSIGNED COURSES TABLE ================= -->
+
+    <table
+        class="data-table"
+        id="programCourseTable"
+    >
+
+        <thead>
+
+            <tr>
+
+                <th>Program</th>
+
+                <th>Course Code</th>
+
+                <th>Course Title</th>
+
+                <th>Semester</th>
+                <th>Academic Session</th>
+<th>Action</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+
+
+</div>
+
+<div id="academicSessionSection"
+     class="section content-section hidden">
+
+    <div class="section-header">
+        <div>
+            <h2>Academic Session Management</h2>
+            <p>Manage academic sessions for each program.</p>
+        </div>
+
+        <button type="button"
+                class="back-dashboard-btn"
+                onclick="showSection('dashboard')">
+            <i class="fas fa-arrow-left"></i>
+            Back to Dashboard
+        </button>
+    </div>
+
+    <div class="academic-session-card">
+
+        <h3 id="sessionFormHeading">Create Academic Session</h3>
+
+        <form id="academicSessionForm">
+            <input type="hidden" id="sessionId">
+
+            <div class="session-form-grid">
+
+                <div class="form-group">
+                    <label for="sessionProgramSelect">Program</label>
+                    <select id="sessionProgramSelect" required>
+                        <option value="">Loading programs...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sessionName">Academic Session</label>
+                    <input
+                        type="text"
+                        id="sessionName"
+                        placeholder="2022-26"
+                        maxlength="7"
+                        pattern="[0-9]{4}-[0-9]{2}"
+                        title="Format: 2022-26"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="session-actions">
+                <button type="submit" id="sessionSaveBtn">
+                    <i class="fas fa-save"></i> Create Session
+                </button>
+
+                <button type="button"
+                        id="sessionCancelBtn"
+                        class="session-cancel-btn"
+                        style="display:none;">
+                    Cancel Edit
+                </button>
+            </div>
+
+            <p id="sessionMessage" role="status"></p>
+        </form>
+    </div>
+
+    <div class="academic-session-card">
+        <h3>Academic Sessions</h3>
+
+        <div class="form-group">
+            <label for="sessionFilterProgram">Filter by Program</label>
+            <select id="sessionFilterProgram">
+                <option value="">Select Program</option>
+            </select>
+        </div>
+
+        <div class="session-table-wrapper">
+            <table class="academic-session-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Academic Session</th>
+                        <th>Program</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="academicSessionTable">
+                    <tr>
+                        <td colspan="4">Select a program to view sessions.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= SEMESTER MANAGEMENT ================= -->
+<div id="semesterSection" class="section hidden">
+
+    <div class="section-header">
+        <h2>
+            <i class="fa fa-calendar"></i>
+            Semester Management
+        </h2>
+
+        <button type="button" onclick="closeSemesterSection()">
+            Back
+        </button>
+    </div>
+
+
+    <!-- ADD SEMESTER -->
+    <div class="course-form">
+
+        <h3>
+            <i class="fa fa-plus-circle"></i>
+            Create Semester
+        </h3>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="semesterName">
+                    Semester Name
+                </label>
+
+                <select
+                    id="semesterName"
+                    required
+                >
+                    <option value="">Select Semester</option>
+                    <option value="Fall">Fall</option>
+                    <option value="Spring">Spring</option>
+                    <option value="Summer">Summer</option>
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="academicSession">
+                    Academic Session
+                </label>
+
+                <input
+                    type="text"
+                    id="academicSession"
+                    placeholder="e.g. 2022-26-I"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="semesterStartDate">
+                    Start Date
+                </label>
+
+                <input
+                    type="date"
+                    id="semesterStartDate"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="semesterEndDate">
+                    End Date
+                </label>
+
+                <input
+                    type="date"
+                    id="semesterEndDate"
+                    required
+                >
+            </div>
+
+        </div>
+
+
+        <div class="form-buttons">
+
+            <button
+                type="button"
+                onclick="addSemester()"
+            >
+                <i class="fa fa-plus"></i>
+                Create Semester
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- EDIT SEMESTER FORM -->
+    <div
+        id="editSemesterForm"
+        class="course-form hidden"
+    >
+
+        <h3>
+            <i class="fa fa-edit"></i>
+            Edit Semester
+        </h3>
+
+        <input
+            type="hidden"
+            id="editSemesterId"
+        >
+
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label for="editSemesterName">
+                    Semester Name
+                </label>
+
+                <select
+                    id="editSemesterName"
+                >
+                    <option value="">Select Semester</option>
+                    <option value="Fall">Fall</option>
+                    <option value="Spring">Spring</option>
+                    <option value="Summer">Summer</option>
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="editAcademicSession">
+                    Academic Session
+                </label>
+
+                <input
+                    type="text"
+                    id="editAcademicSession"
+                    placeholder="e.g. 2022-26-I"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="editSemesterStartDate">
+                    Start Date
+                </label>
+
+                <input
+                    type="date"
+                    id="editSemesterStartDate"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="editSemesterEndDate">
+                    End Date
+                </label>
+
+                <input
+                    type="date"
+                    id="editSemesterEndDate"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="form-buttons">
+
+            <button
+                type="button"
+                onclick="updateSemester()"
+            >
+                <i class="fa fa-save"></i>
+                Update Semester
+            </button>
+
+            <button
+                type="button"
+                onclick="hideEditSemesterForm()"
+            >
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SEMESTER TABLE -->
+    <div class="table-container">
+
+        <table
+            class="data-table"
+            id="semesterTable"
+        >
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Semester</th>
+                    <th>Academic Session</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<!-- ================= COURSE OFFERING SECTION ================= -->
+
+<div id="courseOfferingSection" class="section hidden">
+
+<div class="section-header">
+
+    <h2>
+        <i class="fa fa-layer-group"></i>
+        Course Offering Management
+    </h2>
+
+    <button type="button" onclick="closeCourseOfferingSection()">
+        Back
+    </button>
+
+</div>
+
+
+<!-- ================= ADD COURSE OFFERING ================= -->
+
+<div class="course-form">
+
+    <h3>
+        <i class="fa fa-plus-circle"></i>
+        Create Course Offering
+    </h3>
+
+
+    <div class="form-row">
+
+
+        <!-- COURSE -->
+
+        <div class="form-group">
+
+            <label for="offeringCourseSelect">
+                Select Course
+            </label>
+
+            <select id="offeringCourseSelect">
+
+                <option value="">
+                    Select Course
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- TEACHER -->
+
+        <div class="form-group">
+
+            <label for="offeringTeacherSelect">
+                Select Teacher
+            </label>
+
+            <select id="offeringTeacherSelect">
+
+                <option value="">
+                    Select Teacher
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- SEMESTER -->
+
+        <div class="form-group">
+
+            <label for="offeringSemesterSelect">
+                Select Semester
+            </label>
+
+            <select id="offeringSemesterSelect">
+
+                <option value="">
+                    Select Semester
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- SECTION -->
+
+        <div class="form-group">
+
+            <label for="offeringSection">
+                Section
+            </label>
+
+            <input
+                type="text"
+                id="offeringSection"
+                placeholder="e.g. A"
+            >
+
+        </div>
+
+    </div>
+
+
+    <div class="form-buttons">
+
+        <button
+            type="button"
+            onclick="addCourseOffering()"
+        >
+
+            <i class="fa fa-save"></i>
+            Create Offering
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= EDIT COURSE OFFERING ================= -->
+
+<div
+    id="editCourseOfferingForm"
+    class="course-form hidden"
+>
+
+    <h3>
+        <i class="fa fa-edit"></i>
+        Update Course Offering
+    </h3>
+
+
+    <input
+        type="hidden"
+        id="editOfferingId"
+    >
+
+
+    <div class="form-row">
+
+
+        <!-- COURSE -->
+
+        <div class="form-group">
+
+            <label for="editOfferingCourseSelect">
+                Select Course
+            </label>
+
+            <select id="editOfferingCourseSelect">
+
+                <option value="">
+                    Select Course
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- TEACHER -->
+
+        <div class="form-group">
+
+            <label for="editOfferingTeacherSelect">
+                Select Teacher
+            </label>
+
+            <select id="editOfferingTeacherSelect">
+
+                <option value="">
+                    Select Teacher
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- SEMESTER -->
+
+        <div class="form-group">
+
+            <label for="editOfferingSemesterSelect">
+                Select Semester
+            </label>
+
+            <select id="editOfferingSemesterSelect">
+
+                <option value="">
+                    Select Semester
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- SECTION -->
+
+        <div class="form-group">
+
+            <label for="editOfferingSection">
+                Section
+            </label>
+
+            <input
+                type="text"
+                id="editOfferingSection"
+                placeholder="e.g. A"
+            >
+
+        </div>
+
+    </div>
+
+
+    <div class="form-buttons">
+
+        <button
+            type="button"
+            onclick="updateCourseOffering()"
+        >
+
+            <i class="fa fa-save"></i>
+            Update Offering
+
+        </button>
+
+
+        <button
+            type="button"
+            class="cancel-btn"
+            onclick="hideEditCourseOfferingForm()"
+        >
+
+            <i class="fa fa-times"></i>
+            Cancel
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= COURSE OFFERING TABLE ================= -->
+
+<table
+    class="data-table"
+    id="courseOfferingTable"
+>
+
+    <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Course</th>
+
+            <th>Teacher</th>
+
+            <th>Semester</th>
+
+            <th>Section</th>
+
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+    <tbody>
+
+    </tbody>
+
+</table>
+
+</div>
+
+<!-- ================= ENROLLMENT SECTION ================= -->
+
+<div id="enrollmentSection" class="section hidden">
+
+    <div class="section-header">
+        <h2>
+            <i class="fa fa-users"></i>
+            Enrollment Management
+        </h2>
+
+        <button type="button" onclick="closeEnrollmentSection()">
+            Back
+        </button>
+    </div>
+
+    <!-- CREATE SINGLE ENROLLMENT -->
+    <div class="course-form">
+
+        <h3>Create Enrollment</h3>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="enrollmentStudentSelect">Select Student</label>
+                <select id="enrollmentStudentSelect">
+                    <option value="">Select Student</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="enrollmentOfferingSelect">Select Course Offering</label>
+                <select id="enrollmentOfferingSelect">
+                    <option value="">Select Course Offering</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-buttons">
+            <button type="button" onclick="addEnrollment()">
+                Save Enrollment
+            </button>
+        </div>
+
+    </div>
+
+    <!-- BULK ENROLLMENT -->
+    <div class="course-form">
+
+        <h3>Bulk Enrollment</h3>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="bulkEnrollmentOfferingSelect">
+                    Select Course Offering
+                </label>
+
+                <select id="bulkEnrollmentOfferingSelect">
+                    <option value="">Select Course Offering</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-buttons">
+            <button type="button" onclick="bulkEnrollStudents()">
+                Enroll Regular Students
+            </button>
+        </div>
+
+    </div>
+
+    <!-- EDIT ENROLLMENT -->
+    <div id="editEnrollmentForm" class="course-form hidden">
+
+        <h3>Update Enrollment</h3>
+
+        <input type="hidden" id="editEnrollmentId">
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="editEnrollmentStudentSelect">Select Student</label>
+                <select id="editEnrollmentStudentSelect">
+                    <option value="">Select Student</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="editEnrollmentOfferingSelect">Select Course Offering</label>
+                <select id="editEnrollmentOfferingSelect">
+                    <option value="">Select Course Offering</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-buttons">
+            <button type="button" onclick="updateEnrollment()">
+                Update Enrollment
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ENROLLMENT RECORDS -->
+    <div class="table-container">
+
+        <table class="data-table" id="enrollmentTable">
+
+            <thead>
+                <tr>
+                    <th>Enrollment ID</th>
+                    <th>Student</th>
+                    <th>Registration no</th>
+                    <th>Course</th>
+                    <th>Section</th>
+                    <th>Semester</th>
+                    <th>Enroll date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<!-- ================= PLO MANAGEMENT SECTION ================= -->
+
+<div id="ploSection" class="section hidden">
+
+    <!-- HEADER -->
+    <div class="section-header">
+
+        <h2>
+            <i class="fa fa-graduation-cap"></i>
+            PLO Management
+        </h2>
+
+        <button type="button" onclick="closePLOSection()">
+            Back
+        </button>
+
+    </div>
+
+
+    <!-- ================= ADD PLO ================= -->
+
+    <div class="course-form">
+
+        <h3>
+            <i class="fa fa-plus-circle"></i>
+            Create Program Learning Outcome
+        </h3>
+
+
+        <div class="form-row">
+
+            <!-- PROGRAM -->
+
+            <div class="form-group">
+
+                <label for="ploProgram">
+                    Select Program
+                </label>
+
+                <select id="ploProgram">
+
+                    <option value="">
+                        Select Program
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PLO CODE -->
+
+            <div class="form-group">
+
+                <label for="ploCode">
+                    PLO Code
+                </label>
+
+                <input
+                    type="text"
+                    id="ploCode"
+                    placeholder="e.g. PLO1"
+                >
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="ploDescription">
+                    PLO Description
+                </label>
+
+                <textarea
+                    id="ploDescription"
+                    rows="3"
+                    placeholder="Enter PLO description"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-buttons">
+
+            <button
+                type="button"
+                onclick="addPLO()"
+                id="ploAddBtn"
+            >
+
+                <i class="fa fa-save"></i>
+                Create PLO
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= EDIT PLO ================= -->
+
+    <div
+        id="editPLOForm"
+        class="course-form hidden"
+    >
+
+        <h3>
+
+            <i class="fa fa-edit"></i>
+            Update PLO
+
+        </h3>
+
+
+        <input
+            type="hidden"
+            id="editPLOId"
+        >
+
+
+        <div class="form-row">
+
+            <!-- PROGRAM -->
+
+            <div class="form-group">
+
+                <label for="editPLOProgram">
+                    Select Program
+                </label>
+
+                <select id="editPLOProgram">
+
+                    <option value="">
+                        Select Program
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CODE -->
+
+            <div class="form-group">
+
+                <label for="editPLOCode">
+                    PLO Code
+                </label>
+
+                <input
+                    type="text"
+                    id="editPLOCode"
+                >
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="editPLODescription">
+                    PLO Description
+                </label>
+
+                <textarea
+                    id="editPLODescription"
+                    rows="3"
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-buttons">
+
+            <button
+                type="button"
+                onclick="updatePLO()"
+            >
+
+                <i class="fa fa-save"></i>
+                Update PLO
+
+            </button>
+
+
+            <button
+                type="button"
+                class="cancel-btn"
+                onclick="hideEditPLOForm()"
+            >
+
+                <i class="fa fa-times"></i>
+                Cancel
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= PLO TABLE ================= -->
+
+    <div class="table-container">
+
+        <table
+            class="data-table"
+            id="ploTable"
+        >
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Program</th>
+
+                    <th>PLO Code</th>
+
+                    <th>PLO Description</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="ploTableBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<!-- =====================================================
+     CLO - PLO MAPPING SECTION
+===================================================== -->
+
+<div id="cloPloMappingSection" class="section hidden">
+
+    <div class="section-header">
+
+        <h2>
+            <i class="fa fa-link"></i>
+            CLO - PLO Mapping
+        </h2>
+
+        <button
+            type="button"
+            onclick="closeCLOPLOMappingSection()"
+        >
+            Back
+        </button>
+
+    </div>
+
+
+    <!-- =================================================
+         CREATE MAPPING
+    ================================================== -->
+
+    <div class="course-form">
+
+        <h3>
+            <i class="fa fa-plus-circle"></i>
+            Create CLO - PLO Mapping
+        </h3>
+
+
+        <div class="form-row">
+
+            <!-- COURSE OFFERING -->
+
+            <div class="form-group">
+
+                <label for="mappingOffering">
+                    Select Course Offering
+                </label>
+
+                <select id="mappingOffering">
+
+                    <option value="">
+                        Select Course Offering
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CLO -->
+
+            <div class="form-group">
+
+                <label for="mappingCLO">
+                    Select CLO
+                </label>
+
+                <select id="mappingCLO">
+
+                    <option value="">
+                        Select CLO
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PLO -->
+
+            <div class="form-group">
+
+                <label for="mappingPLO">
+                    Select PLO
+                </label>
+
+                <select id="mappingPLO">
+
+                    <option value="">
+                        Select PLO
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- WEIGHT -->
+
+            <div class="form-group">
+
+                <label for="mappingWeight">
+                    Mapping Weight
+                </label>
+
+                <input
+                    type="number"
+                    id="mappingWeight"
+                    value="1"
+                    min="0.1"
+                    step="0.1"
+                    placeholder="e.g. 1.0"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="form-buttons">
+
+            <button
+                type="button"
+                onclick="addCLOPLOMapping()"
+            >
+
+                <i class="fa fa-save"></i>
+
+                Create Mapping
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- =================================================
+         MAPPING TABLE
+    ================================================== -->
+
+    <table
+        class="data-table"
+        id="cloPloMappingTable"
+    >
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Course</th>
+
+                <th>CLO</th>
+
+                <th>CLO Description</th>
+
+                <th>PLO</th>
+
+                <th>PLO Description</th>
+
+                <th>Weight</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody id="cloPloMappingTableBody">
+
+        </tbody>
+
+    </table>
+
+</div>
+</section>
+<!-- =====================================================
+     CLO ATTAINMENT REPORT SECTION
+===================================================== -->
+
+<div id="cloReportSection" class="section hidden">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="section-header">
+
+        <h2>
+            <i class="fa fa-chart-line"></i>
+            CLO Attainment Report
+        </h2>
+
+        <button
+            type="button"
+            onclick="closeCLOReportSection()"
+        >
+            Back
+        </button>
+
+    </div>
+
+
+    <!-- ================= REPORT SELECTION ================= -->
+
+    <div class="course-form">
+
+        <h3>
+            <i class="fa fa-filter"></i>
+            Generate CLO Report
+        </h3>
+
+
+        <div class="form-row">
+
+
+         <!-- SEMESTER -->
+
+            <div class="form-group">
+
+                <label for="cloSemesterSelect">
+                    Select Semester
+                </label>
+
+                <select id="cloSemesterSelect">
+
+                    <option value="">
+                        Select Semester
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- COURSE -->
+
+            <div class="form-group">
+
+                <label for="cloCourseSelect">
+                    Select Course
+                </label>
+
+                
+<div class="form-group">
+
+    <input
+        type="text"
+        id="cloCourseSearch"
+        placeholder="Search by course name or code..."
+        autocomplete="off"
+    >
+
+    <div
+        id="cloCourseResults"
+        class="clo-student-results"
+    ></div>
+
+    <input type="hidden" id="cloCourseSelect">
+</div>
+
+            </div>
+
+
+            <!-- STUDENT -->
+
+            <div class="form-group">
+
+                <label for="cloStudentSearch">
+                    Select Student
+                </label>
+
+                <input
+                    type="text"
+                    id="cloStudentSearch"
+                    placeholder="Search by name, roll no or registration no..."
+                    autocomplete="off"
+                >
+
+                <div
+                    id="cloStudentResults"
+                    class="clo-student-results"
+                ></div>
+
+                <input
+                    type="hidden"
+                    id="cloStudentSelect"
+                >
+
+            </div>
+
+
+        </div>
+
+
+        <!-- GENERATE BUTTON -->
+
+        <div class="form-buttons">
+
+            <button
+                type="button"
+                onclick="generateCLOReport()"
+            >
+
+                <i class="fa fa-file-lines"></i>
+                Generate Report
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CLO REPORT RESULT
+    ===================================================== -->
+
+    <div
+        id="cloReportResult"
+        style="display:none;"
+    >
+
+
+        <!-- ================= STUDENT & COURSE INFO ================= -->
+
+        <div class="course-form">
+
+            <h3>
+                <i class="fa fa-user-graduate"></i>
+                Student & Course Information
+            </h3>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Student Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reportStudentName"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Roll No
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reportRollNo"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Program
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reportProgram"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Course
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reportCourse"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Semester
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reportSemester"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Instructor
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reportInstructor"
+                        readonly
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= CLO SUMMARY ================= -->
+
+        <div class="course-form">
+
+            <h3>
+                <i class="fa fa-table"></i>
+                CLO Attainment Summary
+            </h3>
+
+
+            <table
+                class="data-table"
+                id="cloReportTable"
+            >
+
+                <thead>
+
+                    <tr>
+
+                        <th>CLO</th>
+
+                        <th>Description</th>
+
+                        <th>Target (%)</th>
+
+                        <th>Attained (%)</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- ================= GRAPH ================= -->
+
+        <div class="course-form">
+
+            <h3>
+                <i class="fa fa-chart-column"></i>
+                CLO Attainment Graph
+            </h3>
+
+
+            <div class="clo-chart-container">
+
+                <canvas id="cloAttainmentChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= OVERALL ================= -->
+
+        <div class="course-form">
+
+            <h3>
+                <i class="fa fa-chart-pie"></i>
+                Overall CLO Attainment
+            </h3>
+
+
+            <div class="overall-clo">
+
+                <h1 id="overallCLOPercentage">
+                    0%
+                </h1>
+
+                <p id="overallCLOStatus">
+                    -
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= REMARKS & SIGNATURE ================= -->
+
+        <div class="course-form">
+
+            <h3>
+                <i class="fa fa-pen"></i>
+                Remarks & Verification
+            </h3>
+
+
+            <div class="form-group">
+
+                <label>
+                    Remarks
+                </label>
+
+                <textarea
+                    id="cloReportRemarks"
+                    rows="4"
+                    placeholder="Enter remarks..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Instructor Signature
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="Instructor Signature"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="cloReportDate"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     COURSE ATTAINMENT REPORT
+===================================================== -->
+
+<section id="courseAttainmentSection" class="section hidden">
+
+    <div class="section-header">
+        <div>
+            <h2>Course Attainment Report</h2>
+            <p>
+                View the overall attainment of a course based on
+                all enrolled students.
+            </p>
+            
+        </div>
+        <button type="button" onclick="closeCourseAttainmentSection()">
+        Back
+    </button>
+    </div>
+
+
+    <!-- =================================================
+         COURSE ATTAINMENT FILTER
+    ================================================== -->
+
+    <div class="report-card">
+
+        <h3>Generate Course Attainment Report</h3>
+
+        <div class="form-grid">
+
+            
+
+            <!-- SEMESTER -->
+
+            <div class="form-group">
+
+                <label for="courseAttainmentSemester">
+                    Semester
+                </label>
+
+                <select id="courseAttainmentSemester">
+
+                    <option value="">
+                        Select Semester
+                    </option>
+
+                </select>
+
+            </div>
+
+
+           
+<!-- COURSE SEARCH -->
+
+<div class="form-group">
+
+    <label for="courseAttainmentCourseSearch">
+        Search Course
+    </label>
+
+    <input
+        type="text"
+        id="courseAttainmentCourseSearch"
+        placeholder="Search by course name or code..."
+        autocomplete="off"
+    >
+
+    <div
+        id="courseAttainmentCourseResults"
+        class="clo-student-results"
+    ></div>
+
+    <input
+        type="hidden"
+        id="courseAttainmentCourse"
+    >
+
+</div>
+
+
+            <!-- COURSE OFFERING -->
+
+            <div class="form-group">
+
+                <label for="courseAttainmentOffering">
+                    Course Offering / Section
+                </label>
+
+                <select id="courseAttainmentOffering">
+
+                    <option value="">
+                        Select Course Offering
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- GENERATE BUTTON -->
+
+        <div class="report-action">
+
+            <button
+                type="button"
+                class="primary-btn"
+                onclick="generateCourseAttainmentReport()">
+
+                Generate Report
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         REPORT RESULT
+    ================================================== -->
+
+    <div
+        id="courseAttainmentResult"
+        class="course-attainment-result"
+        style="display:none;">
+
+        <!-- COURSE HEADER -->
+
+        <div class="report-card">
+
+            <div class="report-title">
+
+                <h2>Course Attainment Report</h2>
+
+                <p id="courseReportCourseName">
+                    -
+                </p>
+
+            </div>
+
+
+            <div class="course-info-grid">
+
+                <div class="info-box">
+
+                    <span>Course Code</span>
+
+                    <strong id="courseReportCode">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>Course Title</span>
+
+                    <strong id="courseReportTitle">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>Credit Hours</span>
+
+                    <strong id="courseReportCreditHours">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>Semester</span>
+
+                    <strong id="courseReportSemester">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>Academic Session</span>
+
+                    <strong id="courseReportSession">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>Section</span>
+
+                    <strong id="courseReportSection">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>Instructor</span>
+
+                    <strong id="courseReportInstructor">
+                        -
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             STUDENT SUMMARY
+        ================================================== -->
+
+        <div class="report-card">
+
+            <h3>Student Summary</h3>
+
+            <div class="summary-grid">
+
+                <div class="summary-box">
+
+                    <span>Total Students</span>
+
+                    <strong id="courseTotalStudents">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <span>Students With Results</span>
+
+                    <strong id="courseStudentsWithResults">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <span>Students Without Results</span>
+
+                    <strong id="courseStudentsWithoutResults">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-box">
+
+                    <span>Target</span>
+
+                    <strong>
+                        50%
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CLO ATTAINMENT TABLE
+        ================================================== -->
+
+        <div class="report-card">
+
+            <h3>CLO Attainment Summary</h3>
+
+            <div class="table-container">
+
+                <table class="report-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                CLO
+                            </th>
+
+                            <th>
+                                CLO Description
+                            </th>
+
+                            <th>
+                                Students
+                            </th>
+
+                            <th>
+                                Average Attainment
+                            </th>
+
+                            <th>
+                                Target
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="courseCLOTableBody">
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                style="text-align:center;">
+
+                                No report generated yet.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             OVERALL COURSE ATTAINMENT
+        ================================================== -->
+
+        <div class="report-card course-overall-card">
+
+            <h3>Overall Course Attainment</h3>
+
+            <div class="overall-result">
+
+                <div class="overall-percentage">
+
+                    <span>
+                        Course Attainment
+                    </span>
+
+                    <strong id="courseOverallPercentage">
+                        0%
+                    </strong>
+
+                </div>
+
+
+                <div class="overall-target">
+
+                    <span>
+                        Target
+                    </span>
+
+                    <strong>
+                        50%
+                    </strong>
+
+                </div>
+
+
+                <div class="overall-status">
+
+                    <span>
+                        Status
+                    </span>
+
+                    <strong
+                        id="courseOverallStatus"
+                        class="status-badge">
+
+                        -
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+<!-- =====================================================
+     PROGRAM LEVEL PLO FINAL REPORT
+===================================================== -->
+
+<div id="ploFinalReportSection" class="section hidden">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="section-header">
+
+        <div>
+            <h2>
+                <i class="fa fa-graduation-cap"></i>
+                PLO Final Report
+            </h2>
+
+            <p>
+                Program-level PLO attainment based on all assessed students.
+            </p>
+        </div>
+
+        <button
+            type="button"
+            onclick="closePLOFinalReportSection()"
+        >
+            Back
+        </button>
+
+    </div>
+
+
+    
+    <!-- =================================================
+         REPORT RESULT
+    ================================================== -->
+
+    <div
+        id="ploFinalReportResult"
+        style="display:none;"
+    >
+
+
+        <!-- ================= PROGRAM INFORMATION ================= -->
+
+        <div class="course-form">
+
+            <h3>
+
+                <i class="fa fa-building-columns"></i>
+
+                Program Information
+
+            </h3>
+
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Department
+                    </label>
+
+                    <input
+                        type="text"
+                        id="ploReportDepartment"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Program
+                    </label>
+
+                    <input
+                        type="text"
+                        id="ploReportProgram"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Students Assessed
+                    </label>
+
+                    <input
+                        type="text"
+                        id="ploReportStudents"
+                        readonly
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Total PLOs
+                    </label>
+
+                    <input
+                        type="text"
+                        id="ploReportTotalPLOs"
+                        readonly
+                    >
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PLO ATTAINMENT SUMMARY
+        ================================================== -->
+
+        <div class="course-form">
+
+            <h3>
+
+                <i class="fa fa-table"></i>
+
+                PLO Attainment Summary
+
+            </h3>
+
+
+            <div class="table-container">
+
+                <table
+                    class="data-table"
+                    id="ploFinalReportTable"
+                >
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                PLO
+                            </th>
+
+                            <th>
+                                PLO Description
+                            </th>
+
+                            <th>
+                                Students Assessed
+                            </th>
+
+                            <th>
+                                Average Attainment
+                            </th>
+
+                            <th>
+                                Target
+                            </th>
+
+                            <th>
+                                Achieved Students
+                            </th>
+
+                            <th>
+                                Not Achieved
+                            </th>
+
+                            <th>
+                                Achievement Rate
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="ploFinalReportTableBody">
+
+                        <tr>
+
+                            <td
+                                colspan="9"
+                                style="text-align:center;"
+                            >
+
+                                No report generated yet.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             PLO ATTAINMENT GRAPH
+        ================================================== -->
+
+        <div class="course-form">
+
+            <h3>
+
+                <i class="fa fa-chart-column"></i>
+
+                PLO Attainment Graph
+
+            </h3>
+
+
+            <div class="clo-chart-container">
+
+                <canvas
+                    id="ploAttainmentChart"
+                ></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             OVERALL PROGRAM PLO ATTAINMENT
+        ================================================== -->
+
+        <div class="course-form">
+
+            <h3>
+
+                <i class="fa fa-chart-pie"></i>
+
+                Overall Program PLO Attainment
+
+            </h3>
+
+
+            <div class="overall-clo">
+
+                <h1 id="overallPLOPercentage">
+
+                    0%
+
+                </h1>
+
+
+                <p id="overallPLOStatus">
+
+                    -
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             REPORT VERIFICATION
+        ================================================== -->
+
+        <div class="course-form">
+
+            <h3>
+
+                <i class="fa fa-pen"></i>
+
+                Remarks & Verification
+
+            </h3>
+
+
+            <div class="form-group">
+
+                <label>
+                    Remarks
+                </label>
+
+                <textarea
+                    id="ploReportRemarks"
+                    rows="4"
+                    placeholder="Enter remarks..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Program Coordinator / HOD Signature
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="Signature"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="ploReportDate"
+                    >
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+<div id="semesterDMCSection" class="section hidden">
+
+    <div class="section-header">
+
+        <h2>
+            <i class="fa fa-file-lines"></i>
+            Semester DMC
+        </h2>
+
+        <button type="button" onclick="closeSemesterDMC()">
+            Back
+        </button>
+
+    </div>
+    
+
+    <!-- =====================================================
+         DMC SELECTION
+    ===================================================== -->
+
+    <div class="course-form">
+
+        <h3>
+            <i class="fa fa-filter"></i>
+            Generate Semester DMC
+        </h3>
+
+
+        <div class="form-row">
+             <div class="form-group">
+
+    <label for="dmcStudentSearch">
+        Select Student
+    </label>
+
+    <input
+        type="text"
+        id="dmcStudentSearch"
+        placeholder="Search by name, roll no or registration no..."
+        autocomplete="off"
+    >
+
+    <div
+        id="dmcStudentResults"
+        class="dmc-student-results"
+    ></div>
+
+    <input
+        type="hidden"
+        id="dmcStudentSelect"
+    >
+
+</div>
+            <!-- SEMESTER -->
+
+            <div class="form-group">
+
+                <label for="dmcSemesterSelect">
+                    Select Semester
+                </label>
+
+                <select id="dmcSemesterSelect">
+
+                    <option value="">
+                        Select Semester
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-buttons">
+
+            <button
+                type="button"
+                onclick="generateSemesterDMC()"
+            >
+
+                <i class="fa fa-file-lines"></i>
+                Generate DMC
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         DMC RESULT
+    ===================================================== -->
+
+    <div
+        id="semesterDMCResult"
+        style="display:none;"
+    >
+
+        <!-- DMC will be generated here -->
+
+    </div>
+
+</div>
+
+
+</div>
+<script src="admin-dashboard.js"></script>
+
+</body>
+
+</html>     

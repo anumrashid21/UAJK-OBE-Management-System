@@ -1,0 +1,123 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+}
+
+/* background animation */
+.bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: linear-gradient(-45deg,#0f172a,#1e3a8a,#2563eb,#06b6d4);
+    background-size:400% 400%;
+    animation: move 10s ease infinite;
+    z-index:-1;
+}
+
+@keyframes move{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* center */
+.container{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* login box */
+.login-box{
+    width:380px;
+    padding:45px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border-radius:20px;
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+    animation: fade 1s ease;
+}
+
+@keyframes fade{
+    from{transform:translateY(-30px);opacity:0}
+    to{transform:translateY(0);opacity:1}
+}
+
+/* cap */
+.cap{
+    font-size:50px;
+    margin-bottom:10px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+}
+
+h1{
+    font-size:30px;
+}
+
+p{
+    margin-bottom:20px;
+    color:#cbd5e1;
+}
+
+/* input */
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+/* password box */
+.pass-box{
+    position:relative;
+}
+
+.eye{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    color:#1e3a8a;
+    font-size:18px;
+}
+
+/* button */
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+    transform:scale(1.05);
+}
+
+#msg{
+    margin-top:10px;
+    color:#ff6b6b;
+}
